@@ -1,5 +1,7 @@
 # Flag sets
 
+<!-- The same sets as apps/web/app/lib/flags in BX-Team/code: change both. -->
+
 Exact flags, in order, for each set. Conditions use the environment from SKILL.md:
 `java` (feature release), `graal` (Oracle GraalVM or not), `os`, `arch`, `heap` (the `-Xmx`
 value). Emit a conditional flag only when its condition holds.
