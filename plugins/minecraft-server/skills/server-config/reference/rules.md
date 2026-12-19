@@ -151,7 +151,7 @@ All *Pu*.
 
 ## divinemc.yml
 
-All *D*.
+All *D*. Paths are for 26.2; [divinemc.md](divinemc.md) lists what to write instead on 26.3.
 
 | Key | Value | Flags | Why |
 | --- | --- | --- | --- |

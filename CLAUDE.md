@@ -1,25 +1,27 @@
 # claude-skills
 
-BX Team's agent skills, served as a Claude Code plugin marketplace. Each skill is a folder under `skills/` with a `SKILL.md` and the files it reads or runs; `.claude-plugin/marketplace.json` groups them into the `minecraft-server` and `desktop-apps` plugins. No build, no package manager.
+BX Team's agent skills, served as a Claude Code plugin marketplace. Each plugin is a self-contained folder under `plugins/` with its `.claude-plugin/plugin.json`, README, LICENSE and icon; each skill is a folder in the plugin's `skills/` with a `SKILL.md` and the files it reads or runs. `.claude-plugin/marketplace.json` lists the plugins. No build, no package manager.
 
 ## Architecture
 
 | Path | Responsibility |
 | ---- | -------------- |
-| `skills/jvm-flags` | JVM start flags for Minecraft servers and proxies. |
-| `skills/server-config` | Paper, Purpur and DivineMC configuration tuning and review. |
-| `skills/app-driver` | Runs a GUI app in headless cage and drives it through `driver.py` and the `vptr` Rust helper. |
-| `skills/app-promo-video` | Promo videos from a real-time take recorded through `app-driver`. |
+| `plugins/minecraft-server/skills/jvm-flags` | JVM start flags for Minecraft servers and proxies. |
+| `plugins/minecraft-server/skills/server-config` | Paper, Purpur and DivineMC configuration tuning and review. |
+| `plugins/desktop-apps/skills/app-driver` | Runs a GUI app in headless cage and drives it through `driver.py` and the `vptr` Rust helper. |
+| `plugins/desktop-apps/skills/app-promo-video` | Promo videos from a real-time take recorded through `app-driver`. |
 
-- bxteam.org builds the claude.ai zips from `skills/<name>` on `master` at download time: a renamed folder breaks its download button.
+- bxteam.org builds the claude.ai zips on `master` at download time from the folder whose path ends in `skills/<name>/SKILL.md`: a renamed skill breaks its download button.
+- People who install a plugin get only its folder: nothing in it may point outside. A release raises `version` in its `plugin.json`.
 - A skill reads its files by relative path from its own folder; `app-promo-video` runs `../app-driver/scripts`, so the two ship in one plugin.
 - Tools come from Nix through `tools.sh`; nothing is assumed installed.
 
 ## Commands
 
 ```bash
-eval "$(skills/app-driver/scripts/tools.sh)"   # build the driver's tools and vptr
-python3 -c 'import ast,sys; [ast.parse(open(f).read()) for f in sys.argv[1:]]' skills/*/scripts/*.py
+eval "$(plugins/desktop-apps/skills/app-driver/scripts/tools.sh)"   # build the driver's tools and vptr
+python3 -c 'import ast,sys; [ast.parse(open(f).read()) for f in sys.argv[1:]]' plugins/*/skills/*/scripts/*.py
+claude plugin validate --profile directory --strict plugins/<name>   # the Claude directory's checks; also run `claude plugin validate .`
 ```
 
 Nothing runs on pull requests: a skill is verified by using it on a real request.

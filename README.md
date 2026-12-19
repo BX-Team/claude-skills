@@ -14,12 +14,15 @@ test what it is building or to record a promo video of it.
 
 ## ⚙️ Features
 
+Each plugin is a folder under `plugins/` with its own README: [`minecraft-server`](plugins/minecraft-server) and
+[`desktop-apps`](plugins/desktop-apps).
+
 | Plugin | Skill | What it does |
 | ------ | ----- | ------------ |
-| `minecraft-server` | [`jvm-flags`](skills/jvm-flags) | Picks a flag set for your Java, JVM, OS, CPU and heap, explains every flag and writes `start.sh`, `start.bat` or a panel line. Also reads a failed start and says which flag broke it. |
-| `minecraft-server` | [`server-config`](skills/server-config) | Tunes `server.properties`, `bukkit.yml`, `spigot.yml` and the Paper, Purpur and DivineMC configs for your kind of server, and reviews a config you already have. |
-| `desktop-apps` | [`app-driver`](skills/app-driver) | Starts a GUI app (gpui, GTK, Qt, any Wayland client) in a headless compositor and drives it with real mouse moves, clicks, drags, scrolling, typing and screenshots. The agent checks its own UI changes in the actual app instead of asking you to click through them. |
-| `desktop-apps` | [`app-promo-video`](skills/app-promo-video) | Turns a real, scripted session in your app into a promo video: one take recorded in real time, a smooth camera, captions, a logo intro and outro, and generated music. |
+| `minecraft-server` | [`jvm-flags`](plugins/minecraft-server/skills/jvm-flags) | Picks a flag set for your Java, JVM, OS, CPU and heap, explains every flag and writes `start.sh`, `start.bat` or a panel line. Also reads a failed start and says which flag broke it. |
+| `minecraft-server` | [`server-config`](plugins/minecraft-server/skills/server-config) | Tunes `server.properties`, `bukkit.yml`, `spigot.yml` and the Paper, Purpur and DivineMC configs for your kind of server, and reviews a config you already have. |
+| `desktop-apps` | [`app-driver`](plugins/desktop-apps/skills/app-driver) | Starts a GUI app (gpui, GTK, Qt, any Wayland client) in a headless compositor and drives it with real mouse moves, clicks, drags, scrolling, typing and screenshots. The agent checks its own UI changes in the actual app instead of asking you to click through them. |
+| `desktop-apps` | [`app-promo-video`](plugins/desktop-apps/skills/app-promo-video) | Turns a real, scripted session in your app into a promo video: one take recorded in real time, a smooth camera, captions, a logo intro and outro, and generated music. |
 
 The `desktop-apps` skills need Linux and [Nix](https://nixos.org/download): every tool they use (cage, grim,
 wf-recorder, ffmpeg, a Python with numpy and Pillow, the Rust input helper) is built through `nix build` on first
@@ -45,7 +48,7 @@ The `desktop-apps` skills run programs on your machine, so they only make sense 
 
 ### Other agents
 
-Each skill is a folder with a `SKILL.md`; copy `skills/<name>` wherever your agent loads skills from. `app-promo-video`
+Each skill is a folder with a `SKILL.md`; copy it wherever your agent loads skills from. `app-promo-video`
 expects `app-driver` next to it.
 
 ## 🚀 Getting started

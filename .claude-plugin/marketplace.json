@@ -8,19 +8,17 @@
   "plugins": [
     {
       "name": "minecraft-server",
-      "source": "./",
+      "source": "./plugins/minecraft-server",
       "description": "JVM flags and server configuration for Paper, Purpur, DivineMC and Velocity.",
       "homepage": "https://bxteam.org/tools",
-      "license": "AGPL-3.0-only",
-      "skills": ["./skills/jvm-flags", "./skills/server-config"]
+      "license": "AGPL-3.0-only"
     },
     {
       "name": "desktop-apps",
-      "source": "./",
+      "source": "./plugins/desktop-apps",
       "description": "Run a GUI app off-screen and drive it with real clicks and typing: test it yourself while you build it, or record a promo video of it.",
       "homepage": "https://github.com/BX-Team/claude-skills",
-      "license": "AGPL-3.0-only",
-      "skills": ["./skills/app-driver", "./skills/app-promo-video"]
+      "license": "AGPL-3.0-only"
     }
   ]
 }

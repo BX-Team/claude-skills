@@ -1,0 +1,15 @@
+{
+  "name": "desktop-apps",
+  "displayName": "Desktop App Driver",
+  "version": "1.0.0",
+  "description": "Run a GUI app off-screen and drive it with real clicks and typing: test it yourself while you build it, or record a promo video of it.",
+  "author": {
+    "name": "BX Team",
+    "url": "https://bxteam.org"
+  },
+  "homepage": "https://github.com/BX-Team/claude-skills",
+  "repository": "https://github.com/BX-Team/claude-skills",
+  "supportUrl": "https://discord.gg/qNyybSSPm5",
+  "license": "AGPL-3.0-only",
+  "keywords": ["gui", "wayland", "testing", "automation", "screenshots", "video", "nix"]
+}

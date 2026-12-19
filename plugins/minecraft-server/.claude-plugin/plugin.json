@@ -1,0 +1,16 @@
+{
+  "name": "minecraft-server",
+  "displayName": "Minecraft Server Tuning",
+  "version": "1.0.0",
+  "description": "JVM flags and server configuration for Paper, Purpur, DivineMC and Velocity.",
+  "author": {
+    "name": "BX Team",
+    "url": "https://bxteam.org"
+  },
+  "homepage": "https://bxteam.org/tools",
+  "repository": "https://github.com/BX-Team/claude-skills",
+  "documentationUrl": "https://github.com/BX-Team/claude-skills/tree/master/plugins/minecraft-server",
+  "supportUrl": "https://discord.gg/qNyybSSPm5",
+  "license": "AGPL-3.0-only",
+  "keywords": ["minecraft", "paper", "purpur", "divinemc", "velocity", "jvm", "performance"]
+}

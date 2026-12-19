@@ -32,10 +32,9 @@ they appear in the files.
 2. **No key path from memory.** Paper, Spigot and Purpur ignore an unknown key without an
    error, so a wrong path is worse than no advice. Every key the rules below write is
    verified in [reference/defaults.md](reference/defaults.md), together with the value it
-   ships with. For a `divinemc.yml` key outside that list, read
-   `apps/web/app/lib/divinemc/defaults.ts` and `descriptions.ts` in
-   [BX-Team/code](https://github.com/BX-Team/code):
-   they are the source of the published configuration reference. For anything else, check
+   ships with. Every `divinemc.yml` option is in
+   [reference/divinemc.md](reference/divinemc.md), with the paths that changed in 26.3:
+   read it before writing that file. For anything else, check
    the upstream reference (links at the end) before writing it, and say plainly when you
    could not verify a key.
 
@@ -153,9 +152,8 @@ The full list of keys, their values per profile and the reason for each is in
   off DivineMC's two non-vanilla defaults (`performance.optimizations.enable-suffocation-optimization`
   and `misc.lag-compensation.enabled`).
 - **Parallel features need thread-safe plugins.** Before recommending regionized chunk
-  ticking or parallel world ticking, read the caveats in
-  `apps/web/content/docs/divinemc/02.features/` in BX-Team/code (published at
-  [bxteam.org/docs/divinemc](https://bxteam.org/docs/divinemc)) and pass them on.
+  ticking or parallel world ticking, read the threading caveats in
+  [reference/divinemc.md](reference/divinemc.md) and pass them on.
 
 ## What to answer with
 
@@ -211,5 +209,5 @@ it rather than improvising flags here.
 - DivineMC configuration reference: https://bxteam.org/docs/divinemc/reference/configuration
 - DivineMC features and their caveats: https://bxteam.org/docs/divinemc/features/regionized-chunk-ticking
 
-The verified defaults were read at Minecraft 26.2. For another version, say so and check
+The verified defaults were read at Minecraft 26.2, the `divinemc.yml` options at 26.3. For another version, say so and check
 any key whose path you are not sure still exists.
