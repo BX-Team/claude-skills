@@ -1,6 +1,6 @@
 ---
 name: jvm-flags
-description: Recommend JVM start flags for a Minecraft server or proxy (Paper, Purpur, DivineMC, Velocity, BungeeCord). Use when someone asks which Java flags or GC to use, how much -Xmx to give, whether Aikar's flags are still right, what a flag does, why the server will not start with some flags, or wants a start.sh / start.bat / panel startup line for their host.
+description: Recommend JVM start flags for a Minecraft server or proxy (Paper, Purpur, DivineMC, Velocity, BungeeCord). Use when someone asks which Java flags or GC to use, how much -Xmx to give, whether Aikar's flags are still right, what a flag does, why the server will not start with some flags, or wants a start script or a panel startup line for their host.
 ---
 
 # JVM flags advisor
@@ -25,7 +25,7 @@ Collect what is missing, in one short batch. Defaults in brackets:
 - **Host RAM** and what else runs on it (database, proxy, other servers).
 - **Heap** they want to give the server, if they already know it.
 - **CPU cores** available to the server [8].
-- **Java version** (`java -version`) [25]. DivineMC needs Java 25+; current Paper builds
+- **Java version** [25]. DivineMC needs Java 25+; current Paper builds
   need 21+.
 - **JVM**: a regular OpenJDK build (Temurin, Zulu, Corretto…) or **Oracle GraalVM**.
   GraalVM Community does not accept the enterprise compiler options, so treat it as
@@ -82,9 +82,8 @@ people trip over:
   mode and no `G1ConcRSHotCardLimit` / `G1ConcRefinementServiceIntervalMillis`.
 - **Not Oracle GraalVM**: leave out every `graal` option and `-XX:+EagerJVMCI`.
 - **Large pages** (MeowIce, brucethemoose, hilltty): on Linux they need transparent huge
-  pages enabled (`/sys/kernel/mm/transparent_hugepage/enabled` set to `madvise` or
-  `always`) or `vm.nr_hugepages` reserved; on Windows the "Lock pages in memory"
-  privilege (`SeLockMemoryPrivilege`). Without it the JVM warns at startup and falls back
+  pages set to `madvise` or `always`, or huge pages reserved in the kernel; on Windows
+  the "Lock pages in memory" privilege. Without it the JVM warns at startup and falls back
   to normal pages, which is harmless.
 
 ## What to hand back
@@ -93,20 +92,13 @@ people trip over:
 2. The command in the form they asked for; ask if unclear:
    - **Panel**: the JVM flags only, `-Xms`/`-Xmx` first, on one line, without `java` and
      without `-jar`.
-   - **Linux/macOS script** (`start.sh`):
-     ```bash
-     #!/usr/bin/env bash
-     cd "$(dirname "$0")" || exit 1
-
-     java -Xms8G -Xmx8G \
-       <one flag per line, each ending in " \"> \
-       -jar server.jar --nogui
-     ```
-     With auto-restart, wrap the command in `while true; do … echo "Server stopped.
-     Restarting in 5s, press Ctrl+C to stop."; sleep 5; done`.
-   - **Windows** (`start.bat`): `@echo off`, `cd /d "%~dp0"`, the same command with `^`
-     as the line continuation, then `pause`; for auto-restart use a `:start` label,
-     `timeout /t 5` and `goto start` instead of `pause`.
+   - **Linux/macOS script**: a script that moves to its own folder first, so the
+     server finds its files wherever it is started from, then starts Java with one flag
+     per line. With auto-restart, it loops with a five-second wait and a message saying
+     how to stop it.
+   - **Windows batch file**: the same steps with the caret as the line continuation, and
+     a pause at the end so the window stays open on an error. With auto-restart, it waits
+     five seconds and starts again instead of pausing.
    - Order is always: `-Xms`, `-Xmx`, the set's flags, the user's own extra flags, then
      `-jar <jar>`, then `--nogui` for a server (a proxy takes no `--nogui`). One flag
      per line in scripts; `-jar server.jar --nogui` stays on one line.

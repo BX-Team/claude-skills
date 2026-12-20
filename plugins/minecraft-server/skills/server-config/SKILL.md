@@ -28,7 +28,7 @@ they appear in the files.
    merges into the file they already have. Never produce a complete file: upstream owns
    the defaults and they move every release, and a stale full file silently resets
    everything the user had changed. A missing key is filled in with its default when the
-   server starts, so a partial file is fine on a fresh install too.
+   server starts, so a partial file is fine on a new server too.
 2. **No key path from memory.** Paper, Spigot and Purpur ignore an unknown key without an
    error, so a wrong path is worse than no advice. Every key the rules below write is
    verified in [reference/defaults.md](reference/defaults.md), together with the value it
@@ -141,7 +141,7 @@ The full list of keys, their values per profile and the reason for each is in
   the proxy.
 - **Protection plugins.** `hopper.disable-move-event: true` (Aggressive only) skips
   `InventoryMoveItemEvent`, which most protection plugins use to stop hopper theft. Never
-  set it when one is installed.
+  set it when the server runs one.
 - **Unpregenerated worlds.** Turn treasure maps off: the structure search can hang the
   server in ungenerated terrain. Recommend pregenerating with Chunky inside a vanilla
   world border.
@@ -158,7 +158,7 @@ The full list of keys, their values per profile and the reason for each is in
 ## What to answer with
 
 **Advice questions** ("my server lags with 60 players, what should I change?"): ask for a
-spark profile (`/spark profiler`, link to the report) if the cause is unknown, since the
+spark profile (a link to the report) if the cause is unknown, since the
 right fix depends on what is actually hot. Then give the few changes with the largest
 effect for their situation, in this order of impact: view and simulation distance, entity
 activation ranges, spawn limits and ranges, hoppers and redstone, DivineMC threading.

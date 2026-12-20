@@ -1,7 +1,5 @@
 # Flag sets
 
-<!-- The same sets as apps/web/app/lib/flags in BX-Team/code: change both. -->
-
 Exact flags, in order, for each set. Conditions use the environment from SKILL.md:
 `java` (feature release), `graal` (Oracle GraalVM or not), `os`, `arch`, `heap` (the `-Xmx`
 value). Emit a conditional flag only when its condition holds.
@@ -43,9 +41,11 @@ Paper and its forks. "Big" means a heap of 12 GB or more.
 -XX:SurvivorRatio=32
 -XX:+PerfDisableSharedMem
 -XX:MaxTenuringThreshold=1
--Dusing.aikars.flags=https://mcflags.emc.gs
 -Daikars.new.flags=true
 ```
+
+The published set also has a `using.aikars.flags` property. It only labels the set and changes nothing in the JVM, so it
+is left out here; keep it if the user already has it.
 
 ## MeowIce's flags, G1
 

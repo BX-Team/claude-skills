@@ -7,16 +7,8 @@ other tunes the server's configuration files.
 
 | Skill | What it does |
 | ----- | ------------ |
-| `jvm-flags` | Picks a known flag set for your Java, JVM, OS, CPU and heap, explains every flag and writes `start.sh`, `start.bat` or a panel line. Also reads a failed start and says which flag broke it. |
+| `jvm-flags` | Picks a known flag set for your Java, JVM, OS, CPU and heap, explains every flag and writes a start script or a panel line. Also reads a failed start and says which flag broke it. |
 | `server-config` | Tunes `server.properties`, `bukkit.yml`, `spigot.yml` and the Paper, Purpur and DivineMC configs for your kind of server, and reviews a config you already have. |
-
-## Installation
-
-In Claude Code:
-
-```
-/plugin install minecraft-server --marketplace BX-Team/claude-skills
-```
 
 ## Examples
 
@@ -29,13 +21,13 @@ Ask in plain words, the skills pick themselves up:
 
 ## How it works
 
-The skills are instructions and reference tables only: no scripts, hooks or MCP servers. Claude asks for the few facts it
+The skills are instructions and reference tables only, the plugin runs nothing. Claude asks for the few facts it
 needs (software and version, players, cores, RAM), then answers with a start command, or with only the configuration keys
 worth changing and the reason for each. You merge them into your own files. For a key outside the bundled tables, Claude
 may look at the public documentation of Paper, Purpur or DivineMC.
 
-The plugin itself collects, stores and sends no data. Remove secrets such as the Velocity forwarding secret and the RCON
-password from a config before you paste it.
+The plugin itself collects, stores and sends no data. Remove private values, such as the Velocity forwarding key,
+from a config before you paste it.
 
 ## Troubleshooting
 

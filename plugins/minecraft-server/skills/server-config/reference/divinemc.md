@@ -11,7 +11,7 @@ server's config classes. A key that is not here does not exist on 26.3.
 | --- | --- |
 | `async.parallel-world-ticking.thread-count` | `async.parallel-world-ticking.max-concurrent-worlds`, same value |
 | `region-settings.thread-count` | `misc.region-settings.linear.flush-threads`; only matters with the `LINEAR` format, so leave it out on `MCA` |
-| `region-settings.type`, `.compression-level`, `.linear.io-flush-delay-ms` | `misc.region-settings.type`, `.linear.compression-level`, `.linear.flush-delay-ms`. `B_LINEAR` is gone: convert those worlds with linear-converter |
+| `region-settings.type`, `.compression-level`, `.linear.io-flush-delay-ms` | `misc.region-settings.type`, `.linear.compression-level`, `.linear.flush-delay-ms`. `B_LINEAR` is gone: those worlds must be converted before the update |
 | `async.chunk-sending.*` | removed, write nothing |
 | `misc.lag-compensation.*` | removed, write nothing |
 | `performance.optimizations.equipment-tracking` | same path, but `true` is already the default |
@@ -60,7 +60,7 @@ Pass these on before recommending parallel world ticking (PWT) or regionized chu
 | `async.parallel-entity-tracker.threads` | `0` | Worker threads used by the tracker. 0 = a quarter of available cores; negative = all cores minus that many. At least 1 thread is always used. |
 | `async.parallel-sensors.enable` | `false` | Runs the read-only part of brain AI (sensors: nearest-entity scans, line-of-sight raycasts) on a worker thread pool right before the entity ticking phase, instead of on the main thread during each mob's tick. Sensors are a stable top entry in profiler output on servers with many villagers/piglins, and they only read world state, which makes them safe to batch. |
 | `async.parallel-sensors.max-threads` | `0` | The amount of threads to use for the parallel sensor phase. Values <= 0 mean 1/4 of available cores (at least 1). |
-| `async.parallel-world-ticking.enable` | `false` | Enables Parallel World Ticking, which executes each world's tick in a separate thread while ensuring that all worlds complete their tick before the next cycle begins. Read more info about this feature at https://bxteam.org/docs/divinemc/features/parallel-world-ticking |
+| `async.parallel-world-ticking.enable` | `false` | Enables Parallel World Ticking, which executes each world's tick in a separate thread while ensuring that all worlds complete their tick before the next cycle begins. See the threading caveats above. |
 | `async.parallel-world-ticking.max-concurrent-worlds` | `4` | How many worlds may tick at the same time. Every world has its own tick thread; this limits how many of them run at once. A world that waits for another world during its tick keeps its slot while waiting. |
 | `async.parallel-world-ticking.show-tps-of-server-instead-of-world` | `true` | Enables showing the TPS of the entire server instead of the world in the TPS bar. |
 | `async.parallel-world-ticking.use-per-world-tps-bar` | `true` | Enables per-world TPS bar, which shows the TPS of the world the player is currently in. TPS bar can be turned on/off with /tpsbar command. |
@@ -71,21 +71,21 @@ Pass these on before recommending parallel world ticking (PWT) or regionized chu
 | `async.pathfinding.reject-policy` | `CALLER_RUNS` | The policy to use when the queue is full and a new task is submitted. FLUSH_ALL: All pending tasks will be run on server thread. CALLER_RUNS: Newly submitted task will be run on server thread. |
 | `async.player-data-writer.enable` | `true` | Writes player data, statistics and advancements files on a separate thread instead of the tick thread. Every player file is written with a synchronous disk write, so saving many players in one tick stalls it. Files on disk are the same; anything reading a player file waits for its pending write first. |
 | `async.portal-search-prefetch.enable` | `true` | Async pre-loads the exit portal search area (chunk and POI data) when an entity enters a nether portal, so the destination search at teleport time hits warm caches instead of reading from disk. |
-| `async.regionized-chunk-ticking.enable` | `false` | Enables regionized chunk ticking, similar to like Folia works. Read more info about this feature at https://bxteam.org/docs/divinemc/features/regionized-chunk-ticking |
+| `async.regionized-chunk-ticking.enable` | `false` | Enables regionized chunk ticking, similar to like Folia works. See the threading caveats above. |
 | `async.regionized-chunk-ticking.executor-thread-count` | `4` | The amount of threads to allocate to regionized chunk ticking. |
 | `async.regionized-chunk-ticking.executor-thread-priority` | `7` | Configures the thread priority of the executor |
 | `async.serialize-plugin-listeners` | `false` | With parallel world ticking or regionized chunk ticking, event listeners run on several threads at once. Most plugins keep their own state in plain collections that are not safe for that. When enabled, listeners of plugins that do not declare 'folia-supported: true' run one at a time across all threads, which protects such plugins at the cost of waiting between threads whenever their listeners are called. |
-| `fixes.bug.fix-mc-118740` | `false` | Fixes MC-118740: https://bugs.mojang.com/browse/MC-118740 Any right click resets attack cooldown. |
-| `fixes.bug.fix-mc-183990` | `false` | Fixes MC-183990: https://bugs.mojang.com/browse/MC-183990 AI of some mobs breaks when their target dies. |
-| `fixes.bug.fix-mc-200418` | `false` | Fixes MC-200418: https://bugs.mojang.com/browse/MC-200418 Baby zombie villagers stay as jockey variant. |
-| `fixes.bug.fix-mc-2025` | `false` | Fixes MC-2025: https://bugs.mojang.com/browse/MC-2025 Mobs going out of fenced areas/suffocate in blocks when loading chunks. |
-| `fixes.bug.fix-mc-258859` | `false` | Fixes MC-258859: https://bugs.mojang.com/browse/MC-258859 Fixes slopes visual bug in biomes like Snowy Slopes, Frozen Peaks, Jagged Peaks, and including Terralith. |
-| `fixes.bug.fix-mc-270656` | `false` | Fixes MC-270656: https://bugs.mojang.com/browse/MC-270656 Teleporting, flying, swimming or climbing upward after an explosion counts toward the "Who Needs Rockets?" height. |
-| `fixes.bug.fix-mc-28289` | `false` | Fixes MC-28289: https://bugs.mojang.com/browse/MC-28289 Switching items at the same time as attacking carries over the attributes and enchantments of the previously held item. |
-| `fixes.bug.fix-mc-299642` | `false` | Fixes MC-299642: https://bugs.mojang.com/browse/MC-299642 Turtles with NoGravity sink when they move out of water. |
-| `fixes.bug.fix-mc-65198` | `false` | Fixes MC-65198: https://bugs.mojang.com/browse/MC-65198 The crafted item statistic counts too few items when the result is dropped, split or shift-clicked out of a stonecutter or smithing table. |
-| `fixes.bug.fix-mc-73719` | `false` | Fixes MC-73719: https://bugs.mojang.com/browse/MC-73719 Ender dragons with NoAI don't visually move on the client and keep their hitboxes at the old position. |
-| `fixes.bug.fix-mc-94054` | `false` | Fixes MC-94054: https://bugs.mojang.com/browse/MC-94054 Cave spiders spin around when walking. |
+| `fixes.bug.fix-mc-118740` | `false` | Fixes MC-118740. Any right click resets attack cooldown. |
+| `fixes.bug.fix-mc-183990` | `false` | Fixes MC-183990. AI of some mobs breaks when their target dies. |
+| `fixes.bug.fix-mc-200418` | `false` | Fixes MC-200418. Baby zombie villagers stay as jockey variant. |
+| `fixes.bug.fix-mc-2025` | `false` | Fixes MC-2025. Mobs going out of fenced areas/suffocate in blocks when loading chunks. |
+| `fixes.bug.fix-mc-258859` | `false` | Fixes MC-258859. Fixes slopes visual bug in biomes like Snowy Slopes, Frozen Peaks, Jagged Peaks, and including Terralith. |
+| `fixes.bug.fix-mc-270656` | `false` | Fixes MC-270656. Teleporting, flying, swimming or climbing upward after an explosion counts toward the "Who Needs Rockets?" height. |
+| `fixes.bug.fix-mc-28289` | `false` | Fixes MC-28289. Switching items at the same time as attacking carries over the attributes and enchantments of the previously held item. |
+| `fixes.bug.fix-mc-299642` | `false` | Fixes MC-299642. Turtles with NoGravity sink when they move out of water. |
+| `fixes.bug.fix-mc-65198` | `false` | Fixes MC-65198. The crafted item statistic counts too few items when the result is dropped, split or shift-clicked out of a stonecutter or smithing table. |
+| `fixes.bug.fix-mc-73719` | `false` | Fixes MC-73719. Ender dragons with NoAI don't visually move on the client and keep their hitboxes at the old position. |
+| `fixes.bug.fix-mc-94054` | `false` | Fixes MC-94054. Cave spiders spin around when walking. |
 | `fixes.gameplay.always-allow-weird-movement` | `true` | Means ignoring messages like 'moved too quickly' and 'moved wrongly' |
 | `fixes.gameplay.fix-incorrect-bounce-logic` | `false` | Fixes incorrect bounce logic in SlimeBlock. |
 | `fixes.gameplay.ignore-moved-too-quickly-when-lagging` | `true` | Improves general gameplay experience of the player when the server is lagging, as they won't get lagged back (message 'moved too quickly') |
@@ -101,12 +101,12 @@ Pass these on before recommending parallel world ticking (PWT) or regionized chu
 | `misc.region-settings.type` | `MCA` | — |
 | `misc.secure-seed.enable` | `false` | This feature is based on Secure Seed mod by Earthcomputer. Terrain and biome generation remains the same, but all the ores and structures are generated with 1024-bit seed, instead of the usual 64-bit seed. This seed is almost impossible to crack, and there are no weird links between structures. |
 | `misc.secure-seed.hashing-version` | `BLAKE2B` | Type of hashing algorithm to use for secure seed. Valid values: - BLAKE2B: Cryptographically secure, well-tested, and reliable (default) - BLAKE3: Faster than BLAKE2b with better security guarantees. Requires jdk.incubator.vector module |
-| `misc.sentry.dsn` | `""` | The DSN for Sentry, a service that provides real-time crash reporting that helps you monitor and fix crashes in real time. Leave blank to disable. Obtain link at https://sentry.io |
+| `misc.sentry.dsn` | `""` | Project address for crash reporting to Sentry. Leave blank to disable. |
 | `misc.sentry.log-level` | `WARN` | Logs with a level higher than or equal to this level will be recorded. |
 | `misc.sentry.only-log-thrown` | `true` | Only log Throwable exceptions to Sentry. |
 | `network.extra-yggdrasil.enabled` | `false` | Lets in players that another Yggdrasil service vouches for when Mojang does not know them. Only works with online-mode: true. Mojang is always asked first, so a Microsoft account keeps its name. NOTE: these players have no Mojang chat key, so they can chat only with enforce-secure-profile: false in server.properties or with no-chat-reports enabled. |
 | `network.extra-yggdrasil.protect-known-names` | `true` | Refuses a service's player whose name this server already knows under another UUID |
-| `network.extra-yggdrasil.services` | `[]` | API roots of the services in authlib-injector's layout, asked in order, e.g. https://example.com/api/yggdrasil |
+| `network.extra-yggdrasil.services` | `[]` | API roots of the services, asked in order. |
 | `network.general.disable-disconnect-spam` | `false` | Prevents players being disconnected by 'disconnect.spam' when sending too many chat packets |
 | `network.general.dont-respond-ping-before-start` | `true` | Prevents the server from responding to pings before the server is fully booted. |
 | `network.general.optimize-non-flush-packet-sending` | `false` | Optimizes non-flush packet sending by using Netty's lazyExecute method to avoid expensive thread wakeup calls when scheduling packet operations. NOTE: This option is NOT compatible with ProtocolLib and may cause issues with other plugins that modify packet handling! |
@@ -143,7 +143,7 @@ Pass these on before recommending parallel world ticking (PWT) or regionized chu
 | `performance.chunks.end-biome-cache-capacity` | `1024` | The cache capacity for the end biome cache. Only used if end-biome-cache-enabled is true. |
 | `performance.chunks.end-biome-cache-enabled` | `false` | Enables the end biome cache, which can accelerate The End worldgen. |
 | `performance.chunks.max-view-distance` | `32` | Changes the maximum view distance for the server, allowing clients to have render distances higher than 32 |
-| `performance.chunks.native-acceleration.allow-avx512` | `false` | Enables AVX512 support for natives-math optimizations Read more about AVX512: https://en.wikipedia.org/wiki/AVX-512 |
+| `performance.chunks.native-acceleration.allow-avx512` | `false` | Enables AVX512 support for natives-math optimizations |
 | `performance.chunks.native-acceleration.enabled` | `false` | Enables native (C2ME) acceleration of world generation math. WARNING: native floating-point math may not be bit-identical to Java's, so worlds generated with this enabled can differ block-by-block from vanilla generation and between machines with different CPU ISA levels. Seed-parity is NOT guaranteed. |
 | `performance.chunks.native-acceleration.isa-target-level-override` | `-1` | Overrides the ISA target located by the native loader, which allows forcing AVX512 (x86_64: 8-10 for AVX512, 12-13 for AVX10.2). Value must be between 0-13, and -1 to disable override |
 | `performance.chunks.player-near-chunk-detection-range` | `128` | In certain checks, like if a player is near a chunk(primarily used for spawning), it checks if the player is within a certain circular range of the chunk. This configuration allows configurability of the distance(in blocks) the player must be to pass the check. This value is used in the calculation 'range/16' to get the distance in chunks any player must be to allow the check to pass. By default, this range is computed to 8, meaning a player must be within an 8 chunk radius of a chunk position to pass. Keep in mind the result is rounded to the nearest whole number. |
@@ -182,5 +182,5 @@ Pass these on before recommending parallel world ticking (PWT) or regionized chu
 | `world-settings.default.gameplay-mechanics.reduce-projectile-chunk-loading.per-projectile.remove-from-world-after-reach-limit` | `false` | Whether to remove projectiles that cross the projectileMax threshold from the world entirely |
 | `world-settings.default.gameplay-mechanics.reduce-projectile-chunk-loading.per-projectile.reset-movement-after-reach-limit` | `false` | Whether to set the planar velocity of projectiles that cross the projectileMax threshold to 0, so that they stop attempting to cross chunk boundaries |
 | `world-settings.default.gameplay-mechanics.reduce-projectile-chunk-loading.per-tick` | `10` | The maximum number of chunks that can be synchronously loaded by all projectiles in one world in a tick |
-| `world-settings.default.unsupported-features.allow-entity-portal-with-passenger` | `true` | Fixes MC-67: https://bugs-legacy.mojang.com/browse/MC-67 Entities with passengers cannot travel through portals |
+| `world-settings.default.unsupported-features.allow-entity-portal-with-passenger` | `true` | Fixes MC-67. Entities with passengers cannot travel through portals |
 | `world-settings.default.unsupported-features.allow-tripwire-dupe` | `false` | Bring back MC-59471, MC-129055 on 1.21.2+, which fixed in 1.21.2 snapshots 24w33a and 24w36a |
