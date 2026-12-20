@@ -1,4 +1,6 @@
-# Minecraft Server Tuning
+# Minecraft Server Tuning by BX Team
+
+An unofficial plugin by [BX Team](https://bxteam.org), not affiliated with Mojang or Microsoft.
 
 Two skills that help you run a Minecraft server well on Paper, Purpur or DivineMC: one picks the JVM start flags, the
 other tunes the server's configuration files.

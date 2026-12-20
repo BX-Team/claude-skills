@@ -1,8 +1,8 @@
 {
   "name": "minecraft-server",
-  "displayName": "Minecraft Server Tuning",
+  "displayName": "Minecraft Server Tuning by BX Team",
   "version": "1.0.0",
-  "description": "JVM flags and server configuration for Paper, Purpur, DivineMC and Velocity.",
+  "description": "JVM flags and server configuration for Paper, Purpur, DivineMC and Velocity. Unofficial, made by BX Team.",
   "author": {
     "name": "BX Team",
     "url": "https://bxteam.org"
